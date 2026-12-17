@@ -194,6 +194,10 @@
   .edu-item{display:flex;align-items:center;gap:18px}
   .edu-item .logo-chip{height:54px;min-width:54px}
   .edu-item .logo-chip img{height:38px;max-width:90px}
+
+  .hero{position:relative;overflow:hidden}
+  #agentCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+  .hero-grid{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -212,6 +216,7 @@
 </header>
 
 <div class="hero" id="inicio">
+  <canvas id="agentCanvas" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div>
       <p class="kicker" data-build>Tech Leader em IA e produtos digitais</p>
@@ -889,6 +894,122 @@
   }, {passive:true});
   window.addEventListener("resize", updateTimeline);
   updateTimeline();
+})();
+</script>
+<script>
+(function(){
+  var canvas = document.getElementById("agentCanvas");
+  if (!canvas) return;
+  var ctx = canvas.getContext("2d");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var colors = ["#ff6b5e","#ffc24b","#2ec4b6","#9b7bff","#b8e0c8"];
+  var W = 0, H = 0, points = [];
+  var mouse = {x:-9999, y:-9999};
+  var lastClient = {x:null, y:null};
+  var lastMoveAt = 0;
+  var par = {x:0, y:0}, parTarget = {x:0, y:0};
+  var explode = 0;
+  function makePoint(i){
+    return {
+      ax: Math.random()*W, ay: Math.random()*H,
+      z: .35 + Math.random()*.65,
+      amp: 7 + Math.random()*11,
+      fx: .00012 + Math.random()*.00016,
+      fy: .00010 + Math.random()*.00014,
+      phase: Math.random()*Math.PI*2,
+      ox: 0, oy: 0,
+      c: colors[i % colors.length], hud: i % 16 === 0,
+      seed: Math.random()*1000
+    };
+  }
+  function resize(){
+    var r = canvas.parentElement.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var oldW = W, oldH = H;
+    W = r.width; H = r.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    if (oldW && oldH && points.length){
+      var sx = W/oldW, sy = H/oldH;
+      points.forEach(function(p){ p.ax *= sx; p.ay *= sy; });
+    }
+    var n = Math.round(Math.min(105, Math.max(45, W * H / 15000)));
+    while (points.length < n) points.push(makePoint(points.length));
+    if (points.length > n) points.length = n;
+  }
+  window.addEventListener("resize", resize);
+  window.addEventListener("pointermove", function(e){
+    if (e.pointerType && e.pointerType !== "mouse") return;
+    if (lastClient.x !== null &&
+        Math.hypot(e.clientX-lastClient.x, e.clientY-lastClient.y) < 2) return;
+    lastClient.x = e.clientX; lastClient.y = e.clientY;
+    lastMoveAt = performance.now();
+    var r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    parTarget.x = (e.clientX / window.innerWidth - .5) * 14;
+    parTarget.y = (e.clientY / window.innerHeight - .5) * 10;
+  }, {passive:true});
+  window.addEventListener("mouseleave", function(){ mouse.x = -9999; mouse.y = -9999; });
+  function frame(t){
+    ctx.clearRect(0,0,W,H);
+    var building = !document.querySelector(".hero .actions.built");
+    var userActive = !building && performance.now() - lastMoveAt < 140;
+    par.x += ((userActive ? parTarget.x : 0) - par.x) * .035;
+    par.y += ((userActive ? parTarget.y : 0) - par.y) * .035;
+    var explodeTarget = Math.min(window.scrollY / 650, 1);
+    explode += (explodeTarget - explode) * .045;
+    var cx = W/2, cy = H/2;
+    var pos = points.map(function(p){
+      var fx = reduced ? p.ax : p.ax + Math.sin(t*p.fx + p.phase) * p.amp;
+      var fy = reduced ? p.ay : p.ay + Math.cos(t*p.fy + p.phase*1.3) * p.amp;
+      var mx = fx - mouse.x, my = fy - mouse.y;
+      var md = Math.hypot(mx,my);
+      var tx = 0, ty = 0;
+      if (userActive && md > 0 && md < 190){
+        var force = Math.pow((190-md)/190, 1.6) * 42;
+        tx = mx/md*force; ty = my/md*force;
+      }
+      p.ox += (tx - p.ox) * .055;
+      p.oy += (ty - p.oy) * .055;
+      return {
+        x: fx + (fx-cx)*explode*.5 + par.x*p.z + p.ox,
+        y: fy + (fy-cy)*explode*.5 + par.y*p.z + p.oy,
+        p: p
+      };
+    });
+    for (var i=0;i<pos.length;i++){
+      for (var j=i+1;j<pos.length;j++){
+        var a=pos[i], b=pos[j];
+        var d=Math.hypot(a.x-b.x,a.y-b.y);
+        if (d<170){
+          var alpha = Math.pow(1-d/170, 1.8) * .26;
+          ctx.strokeStyle="rgba(148,210,189,"+alpha+")";
+          ctx.lineWidth=1;
+          ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        }
+      }
+    }
+    pos.forEach(function(o){
+      var p=o.p;
+      ctx.save();
+      ctx.shadowColor=p.c; ctx.shadowBlur=7*p.z;
+      ctx.fillStyle=p.c;
+      ctx.beginPath();ctx.arc(o.x,o.y,1.4+1.8*p.z,0,Math.PI*2);ctx.fill();
+      ctx.restore();
+      if (p.hud){
+        ctx.fillStyle="rgba(220,245,232,.55)";
+        ctx.font="11px ui-monospace, Menlo, monospace";
+        var step = Math.floor(t/650);
+        var val=(Math.sin(step/3+p.seed)*50+50).toFixed(1);
+        ctx.fillText(val,o.x+9,o.y-8);
+        ctx.strokeStyle="rgba(220,245,232,.25)";
+        ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(o.x+8,o.y-7);ctx.stroke();
+      }
+    });
+    if (!reduced) requestAnimationFrame(frame);
+  }
+  resize();
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
