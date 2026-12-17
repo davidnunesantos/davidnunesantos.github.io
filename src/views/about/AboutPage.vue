@@ -8,7 +8,7 @@
         <v-row>
             <v-col cols="12">
                 <p><b>Olá, eu sou o David!</b></p>
-                <p>Tenho mais de 9 anos de experiência em tecnologia, passando por desenvolvimento, liderança técnica e gestão de múltiplos times. Hoje atuo como <b>Tech Leader do time de IA na Agrotis</b> — passei pelo projeto <b>Produtor Rural</b> e agora lidero a construção e a arquitetura de soluções de <b>inteligência artificial</b>, com agentes conversacionais, IA preditiva e ecossistemas agênticos.</p>
+                <p>Tenho mais de 9 anos de experiência em tecnologia, passando por desenvolvimento, liderança técnica e gestão de múltiplos times. Hoje atuo como <b>Tech Leader do time de IA na Agrotis</b>. Passei pelo projeto <b>Produtor Rural</b> e agora lidero a construção e a arquitetura de soluções de <b>inteligência artificial</b>, com agentes conversacionais, IA preditiva e ecossistemas agênticos.</p>
                 <p>No dia a dia, conecto IA com engenharia de software em produção: arquitetura de sistemas distribuídos, backend em <b>Java</b>, frontend em <b>React</b> e ferramentas como <b>Kafka</b>, <b>Kubernetes</b> e <b>Jenkins</b>. Também sou <b>fundador da Amelsy</b> (amelsy.com.br), plataforma de gestão para psicólogos e nutricionistas com copiloto de IA. Além da parte técnica, gosto bastante de estar próximo do time, apoiando no dia a dia, conduzindo rituais ágeis e ajudando no crescimento dos desenvolvedores.</p>
                 <p>Fora do trabalho, curto assistir filmes, jogar boardgames e aproveitar um bom churrasco quando o tempo ajuda. Estou sempre buscando evoluir, tanto tecnicamente quanto na forma de trabalhar com pessoas.</p>
             </v-col>

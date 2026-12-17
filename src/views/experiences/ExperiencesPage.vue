@@ -76,9 +76,9 @@ export default {
                     image: require("../../assets/experiences/logo_agrotis.png"),
                     timeline: [
                         {
-                            "position": "Tech Leader — Time de IA",
+                            "position": "Tech Leader do time de IA",
                             "period": "Fevereiro de 2026 até o momento",
-                            "description": "Atuo como Tech Leader do time de Inteligência Artificial da Agrotis, após passar pelo projeto Produtor Rural como referência técnica das plataformas Web. Hoje lidero a construção e a arquitetura de soluções de IA — agentes conversacionais, IA preditiva e ecossistemas agênticos — conectando os modelos à engenharia de software em produção, em um ecossistema que envolve Java, React e microsserviços com Kafka. Também acompanho de perto todo o fluxo de entrega, utilizando Jenkins e Kubernetes para garantir deploys seguros em produção. No dia a dia, conduzo cerimônias ágeis e participo ativamente da mentoria técnica do time, sempre alinhando as decisões técnicas com os objetivos do produto.",
+                            "description": "Atuo como Tech Leader do time de Inteligência Artificial da Agrotis, após passar pelo projeto Produtor Rural como referência técnica das plataformas Web. Hoje lidero a construção e a arquitetura de soluções de IA, com agentes conversacionais, IA preditiva e ecossistemas agênticos, conectando os modelos à engenharia de software em produção, em um ecossistema que envolve Java, React e microsserviços com Kafka. Também acompanho de perto todo o fluxo de entrega, utilizando Jenkins e Kubernetes para garantir deploys seguros em produção. No dia a dia, conduzo cerimônias ágeis e participo ativamente da mentoria técnica do time, sempre alinhando as decisões técnicas com os objetivos do produto.",
                             "softskills": [
                                 {
                                     "icon": "mdi-account-group",
@@ -140,7 +140,7 @@ export default {
                     timeline: [
                         {
                             "position": "Fundador",
-                            "period": "Atual — amelsy.com.br",
+                            "period": "Atual (amelsy.com.br)",
                             "description": "Sou fundador da Amelsy, plataforma completa de gestão para psicólogos, nutricionistas e profissionais da saúde, com agenda inteligente sincronizada ao Google Calendar, prontuários eletrônicos, controle financeiro e aplicativo para pacientes. A plataforma conta com a AmelIA, copiloto de Inteligência Artificial que responde em linguagem natural sobre pacientes, sessões e finanças, sugere encaixes de agenda e apoia reagendamentos pelo WhatsApp, com isolamento e privacidade de dados e conformidade com a LGPD.",
                             "softskills": [
                                 {
