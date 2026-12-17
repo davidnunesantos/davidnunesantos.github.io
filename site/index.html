@@ -83,6 +83,9 @@
   .work-logo{display:block;object-fit:contain;flex:0 0 auto}
   .work-logo-amelsy{width:52px;height:46px}
   .amelsy-card p{max-width:46em}
+  .amelsy-details{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;margin-top:24px}
+  .amelsy-details h4{margin:0 0 4px;font-size:16px;color:var(--ink)}
+  .amelsy-details p{margin:0;font-size:15px}
   .work-link{display:inline-block;margin-top:18px;color:#3f6b5d;font-weight:700;text-decoration:none}
   .work-link:hover{text-decoration:underline}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -111,7 +114,7 @@
 
   @media (max-width:860px){
     nav{display:none}
-    .hero-grid,.story,.grid2,.grid3,.edu{grid-template-columns:1fr}
+    .hero-grid,.story,.grid2,.grid3,.edu,.amelsy-details{grid-template-columns:1fr}
     .hero-grid{padding-top:44px;padding-bottom:64px}
     section{padding:72px 0}
     .sticky{position:static}
@@ -305,19 +308,37 @@
 
 <section class="light" id="amelsy" style="padding-top:0">
   <div class="wrap">
-    <h2 class="title">Produto que fundei</h2>
-    <p class="section-lead muted">A Amelsy é um trabalho separado da Agrotis.</p>
+    <h2 class="title">Além da jornada</h2>
+    <p class="section-lead muted">Um produto que fundei e sigo construindo aos poucos.</p>
     <article class="work-card amelsy-card" data-build>
-        <div class="work-head">
-          <img class="work-logo work-logo-amelsy" src="assets/amelsy-logo.png" alt="Logo da Amelsy">
-          <div>
-            <div class="role">Fundador</div>
-            <h3>Amelsy</h3>
-          </div>
+      <div class="work-head">
+        <img class="work-logo work-logo-amelsy" src="assets/amelsy-logo.png" alt="Logo da Amelsy">
+        <div>
+          <div class="role">Fundador</div>
+          <h3>Amelsy</h3>
         </div>
-        <p>Sistema para psicólogos e nutricionistas, com agenda, prontuários, financeiro e aplicativo para pacientes.</p>
-        <p>A AmelIA é a copiloto de IA da plataforma. Ela ajuda a consultar informações, organizar horários e cuidar de reagendamentos pelo WhatsApp.</p>
-        <div class="tags"><span class="tag">Produto próprio</span><span class="tag">Copiloto de IA</span><span class="tag">WhatsApp</span><span class="tag">LGPD</span></div>
+      </div>
+      <p>Sistema de gestão para psicólogos, nutricionistas e outros profissionais da saúde. A ideia é reunir a rotina do consultório em um só lugar, sem depender de várias ferramentas soltas.</p>
+      <div class="amelsy-details">
+        <div>
+          <h4>Agenda e atendimento</h4>
+          <p>Horários, lembretes, reagendamentos e sincronização com o Google Calendar.</p>
+        </div>
+        <div>
+          <h4>Prontuários e financeiro</h4>
+          <p>Registros dos pacientes, pagamentos, despesas e organização financeira e fiscal.</p>
+        </div>
+        <div>
+          <h4>Aplicativo do paciente</h4>
+          <p>Agendamentos, pagamentos e pedidos de reagendamento pelo celular.</p>
+        </div>
+        <div>
+          <h4>AmelIA, a copiloto de IA</h4>
+          <p>Ajuda a consultar informações, resumir sessões, encontrar horários vagos e cuidar de reagendamentos pelo WhatsApp.</p>
+        </div>
+      </div>
+      <p>Os dados dos pacientes seguem cuidados de privacidade e LGPD.</p>
+      <div class="tags"><span class="tag">Agenda</span><span class="tag">Prontuários</span><span class="tag">Financeiro</span><span class="tag">App do paciente</span><span class="tag">Copiloto de IA</span><span class="tag">LGPD</span></div>
       <a class="work-link" href="https://amelsy.com.br" target="_blank" rel="noopener noreferrer">Conhecer a Amelsy</a>
     </article>
   </div>
