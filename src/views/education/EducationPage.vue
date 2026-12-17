@@ -21,6 +21,14 @@
                         </v-row>
                         <v-row class="mt-0" align="center">
                             <v-col cols="auto">
+                                <span class="text-h6">Pós-graduação, <b>Ciência de Dados</b></span>
+                            </v-col>
+                            <v-col>
+                                <span class="text-subtitle-2">Início em dezembro de 2026 (em andamento)</span>
+                            </v-col>
+                        </v-row>
+                        <v-row class="mt-0" align="center">
+                            <v-col cols="auto">
                                 <span class="text-h6">MBA, <b>Inteligência Artificial e BigData</b></span>
                             </v-col>
                             <v-col>
