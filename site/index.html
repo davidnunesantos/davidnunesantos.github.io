@@ -81,8 +81,8 @@
   .work-head{display:flex;align-items:center;gap:16px;margin-bottom:16px}
   .work-head h3{margin:2px 0 0}
   .work-logo{display:block;object-fit:contain;flex:0 0 auto}
-  .work-logo-agrotis{width:132px;height:40px}
   .work-logo-amelsy{width:52px;height:46px}
+  .amelsy-card p{max-width:46em}
   .work-link{display:inline-block;margin-top:18px;color:#3f6b5d;font-weight:700;text-decoration:none}
   .work-link:hover{text-decoration:underline}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -215,7 +215,7 @@
     <a class="brand" href="#">David Nunes <span>dos Santos</span></a>
     <nav>
       <a href="#trajetoria">Trajetória</a>
-      <a href="#hoje">Hoje</a>
+      <a href="#amelsy">Amelsy</a>
       <a href="#projetos">Projetos</a>
       <a href="#formacao">Formação</a>
     </nav>
@@ -296,32 +296,18 @@
           <h3>IA na Agrotis</h3>
           <p>Entrei na Agrotis pelo projeto Produtor Rural. Hoje sou Tech Leader do time de IA, com atuação técnica.</p>
           <p>Sou responsável por arquitetar a solução de IA e conduzir sua evolução. Isso inclui as decisões técnicas e a forma como os agentes conversacionais, os modelos preditivos e as ferramentas se conectam e trabalham juntos.</p>
-          <ul class="step-points"><li>Tech Leader de IA</li><li>Arquitetura da solução</li><li>Evolução técnica</li></ul>
+          <ul class="step-points"><li>Tech Leader de IA</li><li>Arquitetura da solução</li><li>Java e React</li><li>Kafka e Kubernetes</li></ul>
         </article>
       </div>
     </div>
   </div>
 </section>
 
-<section class="light" id="hoje" style="padding-top:0">
+<section class="light" id="amelsy" style="padding-top:0">
   <div class="wrap">
-    <h2 class="title">Onde eu trabalho hoje</h2>
-    <p class="section-lead muted">Um é meu trabalho na Agrotis. O outro é um produto que fundei.</p>
-    <div class="grid2">
-      <article class="work-card" data-build>
-        <div class="work-head">
-          <img class="work-logo work-logo-agrotis" src="assets/agrotis-logo.webp" alt="Logo da Agrotis">
-          <div>
-            <div class="role">Tech Leader de IA, foco técnico</div>
-            <h3>Agrotis</h3>
-          </div>
-        </div>
-        <p>Entrei pelo projeto Produtor Rural e hoje atuo no time de IA, com foco técnico.</p>
-        <p>Sou responsável por arquitetar a solução de IA e conduzir sua evolução. Isso inclui definir como os agentes conversacionais e preditivos se conectam, como usam ferramentas, como trabalham juntos e como a solução cresce com controle e qualidade.</p>
-        <p>A base técnica usa Java, React e microsserviços com Kafka, rodando em Kubernetes.</p>
-        <div class="tags"><span class="tag">Arquitetura de IA</span><span class="tag">Agentes conversacionais</span><span class="tag">IA preditiva</span><span class="tag">Java</span><span class="tag">React</span><span class="tag">Kafka</span><span class="tag">Kubernetes</span></div>
-      </article>
-      <article class="work-card" data-build>
+    <h2 class="title">Produto que fundei</h2>
+    <p class="section-lead muted">A Amelsy é um trabalho separado da Agrotis.</p>
+    <article class="work-card amelsy-card" data-build>
         <div class="work-head">
           <img class="work-logo work-logo-amelsy" src="assets/amelsy-logo.png" alt="Logo da Amelsy">
           <div>
@@ -332,22 +318,16 @@
         <p>Sistema para psicólogos e nutricionistas, com agenda, prontuários, financeiro e aplicativo para pacientes.</p>
         <p>A AmelIA é a copiloto de IA da plataforma. Ela ajuda a consultar informações, organizar horários e cuidar de reagendamentos pelo WhatsApp.</p>
         <div class="tags"><span class="tag">Produto próprio</span><span class="tag">Copiloto de IA</span><span class="tag">WhatsApp</span><span class="tag">LGPD</span></div>
-        <a class="work-link" href="https://amelsy.com.br" target="_blank" rel="noopener noreferrer">Conhecer a Amelsy</a>
-      </article>
-    </div>
+      <a class="work-link" href="https://amelsy.com.br" target="_blank" rel="noopener noreferrer">Conhecer a Amelsy</a>
+    </article>
   </div>
 </section>
 
 <section id="projetos">
   <div class="wrap">
     <h2 class="title">Projetos</h2>
-    <p class="section-lead muted">Coisas que eu construí e que estão no ar ou já foram usadas por clientes de verdade.</p>
-    <div class="grid3">
-      <article class="dark-card" data-build>
-        <h3>Amelsy</h3>
-        <p>Gestão para psicólogos e nutricionistas, com agenda, prontuários, financeiro, aplicativo para pacientes e a copiloto de IA AmelIA.</p>
-        <div class="tags"><span class="tag">SaaS</span><span class="tag">IA</span></div>
-      </article>
+    <p class="section-lead muted">Outros projetos que fiz e coloquei no ar.</p>
+    <div class="grid2">
       <article class="dark-card" data-build>
         <h3>Melvid</h3>
         <p>Controle financeiro pessoal, com despesas, cartões, contas e planejamento. Feito com Laravel, Vue e PostgreSQL.</p>
