@@ -158,9 +158,6 @@
   .story{grid-template-columns:300px 72px 1fr;gap:24px}
   .story .sticky{top:170px}
   .year-dots{display:none}
-  .scroll-hint{margin-top:26px;color:#7a8471;font-size:14px;display:flex;align-items:center;gap:8px;transition:opacity .4s ease}
-  .scroll-hint .arrow{display:inline-block;animation:hintBounce 1.8s ease-in-out infinite}
-  @keyframes hintBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
   .rail{align-self:stretch}
   .rail-inner{position:sticky;top:170px;height:min(52vh,460px)}
   .rail-line{position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:#ddd6c2;border-radius:999px}
@@ -186,7 +183,6 @@
     .story .sticky{position:sticky;top:64px;z-index:5;background:var(--paper);padding:14px 0 10px}
     #steps{margin-top:8px}
     .big-year{font-size:52px}
-    .scroll-hint{display:none}
     .step{min-height:0;padding:26px 22px;opacity:.55}
   }
 
@@ -268,7 +264,6 @@
         <div class="big-year" id="bigYear" aria-label="2017">2017</div>
         <div class="label-roll"><div class="big-label" id="bigLabel">Suporte técnico</div></div>
         <div class="year-dots" id="yearDots" aria-hidden="true"></div>
-        <p class="scroll-hint" id="scrollHint">Role para avançar <span class="arrow">↓</span></p>
       </div>
       <div class="rail" aria-hidden="false">
         <div class="rail-inner" id="railInner">
@@ -844,7 +839,6 @@
   var rail = document.getElementById("railInner");
   var railFill = document.getElementById("railFill");
   var railLine = rail.querySelector(".rail-line");
-  var scrollHint = document.getElementById("scrollHint");
   var railDots = steps.map(function(step, idx){
     var b = document.createElement("button");
     b.className = "rail-dot" + (idx === 0 ? " on" : "");
@@ -906,7 +900,6 @@
       });
       setYear(year);
       setLabel(step.getAttribute("data-label"), dir);
-      if (scrollHint) scrollHint.style.opacity = idx === steps.length - 1 ? "0" : "1";
     }
   }
   window.addEventListener("scroll", function(){
